@@ -1,24 +1,16 @@
-"""Useless Invention Pitch Tank entry.
-
-Writes one pitch line (<=200 chars) selling a completely useless
-everyday invention to MAKEFUN_OUTPUT_DIR/entry.txt.
-"""
-
 import os
 
 
-LINE = (
-    "Meet the CrumbKeeper: a toaster that collects every crumb and "
-    "returns it to your bread, slice by slice. Zero waste, zero toast "
-    "\u2014 we're raising $500k to crumb the future."
-)
-
-
-def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+def main() -> None:
+    pitch = (
+        "Investors, meet the SockDryer 3000: it dries exactly one sock "
+        "in eleven hours. The other stays wet on purpose \u2014 it keeps you "
+        "humble, and humility, gentlemen, is a growth market."
+    )
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(pitch + "\n")
 
 
 if __name__ == "__main__":
